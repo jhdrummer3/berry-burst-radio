@@ -1,4 +1,7 @@
 // Berry Burst Radio — shared helpers.
+#if defined(__ANDROID__)
+#include <android/log.h>
+#endif
 #include "common.h"
 
 #include <algorithm>
@@ -341,7 +344,9 @@ void logf(const char* fmt, ...) {
     fprintf(g_logFile, "%s %s\n", ts, buf);
     fflush(g_logFile);
   }
-#ifndef _WIN32
+#if defined(__ANDROID__)
+  __android_log_print(ANDROID_LOG_INFO, "BerryBurstRadio", "%s", buf);
+#elif !defined(_WIN32)
   fprintf(stderr, "%s %s\n", ts, buf);
 #endif
 }
