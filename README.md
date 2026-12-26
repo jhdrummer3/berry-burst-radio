@@ -10,6 +10,9 @@ It has three native versions built from one shared C++17 core:
 - **Mac** (`mac/`): AppKit, Objective-C++.
 - **Windows** (`win/`): Win32, C++. One statically linked .exe for Windows 10 and 11 (64-bit), no installer.
 - **Linux** (`linux/`): GTK 3, C++. Accessible with Linda, Orca and other AT-SPI screen readers.
+- **Android** (`android/`): Java screens with standard Android controls (TalkBack reads them all) on the same
+  core, through a small JNI bridge. Android's own decoders play MP3 and AAC, AAudio plays the sound, and the
+  station keeps playing with the screen off (notification, lock screen and headset buttons). Android 8 or newer.
 - **Shared core** (`core/`): stations, streams, player, radio sound engine, library, help text, self-test,
   and its own Ogg Vorbis decoder. MP3 and AAC are decoded by the Mac's and Windows' own decoders.
 
@@ -141,3 +144,10 @@ Copyright (C) 2026 Jessy M.
 
 Berry Burst Radio is free software: you can share it and change it under the terms of the GNU General Public
 License, version 3 or (at your choice) any later version. It comes with no warranty. The full text is in `LICENSE`.
+
+## Building for Android
+
+Needs Nix. `cd android && nix-shell sdk.nix --run ./build.sh` builds `android/build/BerryBurstRadio.apk` for
+arm64, 32-bit ARM and x86_64 phones. The signing key is kept outside the repository
+(`~/.local/share/android-keys/berryburstradio.keystore`, made on the first build); keep it, because updates must be
+signed with the same key.
